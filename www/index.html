@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Turnuva Ustası</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card2: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --game1: #f59e0b; /* Mangala rengi */
+      --game2: #10b981; /* 9 Taş rengi */
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      padding-bottom: 80px;
+    }
+    header {
+      background: var(--card); padding: 14px 16px; border-bottom: 1px solid var(--card2);
+      position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center;
+    }
+    header h1 { margin: 0; font-size: 18px; }
+    .container { padding: 16px; max-width: 900px; margin: 0 auto; }
+    .card {
+      background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 16px;
+      border: 1px solid var(--card2);
+    }
+    h2, h3 { margin-top: 0; font-size: 16px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--card2);
+      background: var(--bg); color: var(--text); font-size: 14px;
+    }
+    .row { display: flex; gap: 10px; }
+    .row > * { flex: 1; }
+    button {
+      background: var(--primary); color: #fff; border: none; border-radius: 8px;
+      padding: 10px 14px; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    button:active { opacity: 0.85; }
+    .btn-secondary { background: var(--card2); }
+    .btn-success { background: var(--game2); color: #052e16; }
+    .btn-warning { background: var(--game1); color: #451a03; }
+    .btn-danger { background: var(--danger); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+    .tabs {
+      display: flex; gap: 6px; overflow-x: auto; padding: 10px 16px; background: var(--card);
+      border-bottom: 1px solid var(--card2); position: sticky; top: 53px; z-index: 9;
+    }
+    .tab {
+      background: var(--bg); color: var(--muted); padding: 8px 14px; border-radius: 999px;
+      font-size: 13px; white-space: nowrap; border: 1px solid var(--card2);
+    }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .badge {
+      display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;
+    }
+    .badge-g1 { background: rgba(245, 158, 11, 0.2); color: var(--game1); }
+    .badge-g2 { background: rgba(16, 185, 129, 0.2); color: var(--game2); }
+    .match {
+      background: var(--bg); border: 1px solid var(--card2); border-radius: 10px;
+      padding: 10px; margin-bottom: 8px;
+    }
+    .match-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .match-body { display: flex; align-items: center; gap: 8px; }
+    .player { flex: 1; font-size: 14px; font-weight: 600; }
+    .player.right { text-align: right; }
+    .score-in { width: 48px !important; text-align: center; padding: 6px !important; font-weight: bold; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+    th, td { padding: 6px 4px; text-align: center; border-bottom: 1px solid var(--card2); }
+    th:first-child, td:first-child { text-align: left; }
+    .round-title { font-size: 13px; color: var(--muted); margin: 12px 0 6px; font-weight: 600; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px; background: var(--bg);
+      border: 1px solid var(--card2); padding: 6px 10px; border-radius: 8px; margin: 4px 4px 0 0; font-size: 13px;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🏆 Turnuva Ustası</h1>
+  <button class="btn-danger btn-sm" onclick="resetAll()">Sıfırla</button>
+</header>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('setup', this)">1. Kurulum</button>
+  <button class="tab" onclick="switchTab('groups', this)">2. Grup Maçları</button>
+  <button class="tab" onclick="switchTab('standings', this)">3. Puan Durumu</button>
+  <button class="tab" onclick="switchTab('finals', this)">4. Şampiyonlar</button>
+</div>
+
+<div class="container">
+  <!-- KURULUM -->
+  <div id="tab-setup">
+    <div class="card">
+      <h2>Turnuva Ayarları</h2>
+      <div class="row">
+        <div>
+          <label>1. Oyun Adı</label>
+          <input id="game1Name" value="Mangala" />
+        </div>
+        <div>
+          <label>2. Oyun Adı</label>
+          <input id="game2Name" value="9 Taş" />
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Grup Sayısı</label>
+          <input id="groupCount" type="number" min="1" max="16" value="2" />
+        </div>
+        <div>
+          <label>Format</label>
+          <select id="formatMode">
+            <option value="double-league">Çift Oyunlu Lig (Herkes 2 oyunu oynar)</option>
+            <option value="single-league">Tek Oyunlu Lig</option>
+            <option value="elimination">Eleme Usulü</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Katılımcılar</h2>
+      <label>Her satıra bir isim yazarak toplu ekleyebilirsin:</label>
+      <textarea id="bulkPlayers" rows="4" placeholder="Ali&#10;Buse&#10;Ceylin&#10;Derya&#10;Hasan&#10;Fatma&#10;Emre&#10;Zeynep"></textarea>
+      <div class="row" style="margin-top:10px;">
+        <button class="btn-secondary" onclick="addBulkPlayers()">İsimleri Ekle</button>
+        <button class="btn-warning" onclick="distributeRandom()">Rastgele Dağıt</button>
+      </div>
+      <div id="playerList" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="card">
+      <h2>Manuel Grup Dağılımı & Başlat</h2>
+      <div id="manualGroupsPreview" style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+        Önce katılımcıları ekleyin.
+      </div>
+      <button class="btn-success" style="width:100%;" onclick="generateTournament()">Turnuvayı Oluştur / Yenile</button>
+    </div>
+  </div>
+
+  <!-- GRUP MAÇLARI -->
+  <div id="tab-groups" class="hidden">
+    <div id="groupsMatchesContainer"></div>
+  </div>
+
+  <!-- PUAN DURUMU -->
+  <div id="tab-standings" class="hidden">
+    <div id="standingsContainer"></div>
+    <div class="card" id="createFinalsCard">
+      <h3>Final Aşamasına Geç</h3>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 10px;">
+        Her grubun <b>1. oyun birincileri</b> ayrı bir grupta, <b>2. oyun birincileri</b> ayrı bir grupta toplanır.
+      </p>
+      <div class="row">
+        <select id="finalsFormat">
+          <option value="league">Şampiyonlar Ligi Usulü</option>
+          <option value="elim">Eleme Usulü</option>
+        </select>
+        <button class="btn-success" onclick="createFinals()">Birincileri Eşleştir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ŞAMPİYONLAR -->
+  <div id="tab-finals" class="hidden">
+    <div id="finalsContainer">
+      <div class="card"><p style="color:var(--muted); margin:0;">Henüz şampiyonlar aşaması oluşturulmadı. "Puan Durumu" sekmesinden birincileri eşleştirebilirsin.</p></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'turnuva_ustasi_v1';
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
+  game1: 'Mangala',
+  game2: '9 Taş',
+  groupCount: 2,
+  mode: 'double-league',
+  players: [], // {id, name, group}
+  groups: [],  // {name, rounds: [ {roundNo, matches: [{id, game, p1, p2, s1, s2}]} ]}
+  finals: null // {format, g1: {name, players, rounds, standings}, g2: {...}}
+};
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function resetAll() {
+  if (!confirm('Tüm turnuva verileri silinecek. Emin misin?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+
+function switchTab(id, btn) {
+  ['setup', 'groups', 'standings', 'finals'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('hidden', t !== id);
+  });
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (id === 'groups') renderMatches();
+  if (id === 'standings') renderStandings();
+  if (id === 'finals') renderFinals();
+}
+
+function addBulkPlayers() {
+  const lines = document.getElementById('bulkPlayers').value.split('\n').map(s => s.trim()).filter(Boolean);
+  const gCount = parseInt(document.getElementById('groupCount').value) || 2;
+  lines.forEach((name, idx) => {
+    state.players.push({
+      id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      name,
+      group: (state.players.length) % gCount
+    });
+  });
+  document.getElementById('bulkPlayers').value = '';
+  state.groupCount = gCount;
+  save();
+  renderSetupPlayers();
+}
+
+function distributeRandom() {
+  const gCount = parseInt(document.getElementById('groupCount').value) || 2;
+  state.groupCount = gCount;
+  const arr = [...state.players];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  arr.forEach((p, idx) => {
+    const orig = state.players.find(x => x.id === p.id);
+    if (orig) orig.group = idx % gCount;
+  });
+  save();
+  renderSetupPlayers();
+}
+
+function removePlayer(id) {
+  state.players = state.players.filter(p => p.id !== id);
+  save();
+  renderSetupPlayers();
+}
+
+function changePlayerGroup(id, g) {
+  const p = state.players.find(x => x.id === id);
+  if (p) { p.group = parseInt(g); save(); renderManualPreview(); }
+}
+
+function groupLetter(i) {
+  return String.fromCharCode(65 + i) + ' Grubu';
+}
+
+function renderSetupPlayers() {
+  const gCount = parseInt(document.getElementById('groupCount').value) || 2;
+  const wrap = document.getElementById('playerList');
+  wrap.innerHTML = state.players.map(p => {
+    let opts = '';
+    for (let i = 0; i < gCount; i++) {
+      opts += `<option value="${i}" ${p.group === i ? 'selected' : ''}>${groupLetter(i)}</option>`;
+    }
+    return `<div class="chip">
+      <span>${p.name}</span>
+      <select style="width:auto; padding:2px 4px; font-size:11px;" onchange="changePlayerGroup('${p.id}', this.value)">${opts}</select>
+      <span style="color:var(--danger); cursor:pointer; font-weight:bold;" onclick="removePlayer('${p.id}')">×</span>
+    </div>`;
+  }).join('');
+  renderManualPreview();
+}
+
+function renderManualPreview() {
+  const gCount = parseInt(document.getElementById('groupCount').value) || 2;
+  const box = document.getElementById('manualGroupsPreview');
+  if (!state.players.length) { box.innerHTML = 'Önce katılımcıları ekleyin.'; return; }
+  let html = '';
+  for (let i = 0; i < gCount; i++) {
+    const members = state.players.filter(p => p.group === i).map(p => p.name);
+    html += `<div><b>${groupLetter(i)}:</b> ${members.length ? members.join(', ') : '<em>Boş</em>'}</div>`;
+  }
+  box.innerHTML = html;
+}
+
+// Çember (Circle) yöntemi ile Round-Robin eşleştirme
+function generateRoundRobin(playerNames) {
+  const list = [...playerNames];
+  if (list.length % 2 === 1) list.push('BAY');
+  const n = list.length;
+  const rounds = [];
+  for (let r = 0; r < n - 1; r++) {
+    const pairs = [];
+    for (let i = 0; i < n / 2; i++) {
+      const a = list[i];
+      const b = list[n - 1 - i];
+      if (a !== 'BAY' && b !== 'BAY') pairs.push([a, b]);
+    }
+    rounds.push(pairs);
+    list.splice(1, 0, list.pop());
+  }
+  return rounds;
+}
+
+function generateElimination(playerNames, gameLabel, prefix) {
+  const list = [...playerNames];
+  const matches = [];
+  for (let i = 0; i < list.length; i += 2) {
+    if (list[i + 1]) {
+      matches.push({ id: `${prefix}_e_${i}`, game: gameLabel, p1: list[i], p2: list[i + 1], s1: '', s2: '' });
+    } else {
+      matches.push({ id: `${prefix}_e_${i}`, game: gameLabel, p1: list[i], p2: 'BAY', s1: 1, s2: 0 });
+    }
+  }
+  return [{ roundNo: 1, matches }];
+}
+
+function generateTournament() {
+  state.game1 = document.getElementById('game1Name').value.trim() || 'Mangala';
+  state.game2 = document.getElementById('game2Name').value.trim() || '9 Taş';
+  state.groupCount = parseInt(document.getElementById('groupCount').value) || 2;
+  state.mode = document.getElementById('formatMode').value;
+
+  if (state.players.length < 2) { alert('En az 2 katılımcı ekleyin.'); return; }
+
+  state.groups = [];
+  for (let g = 0; g < state.groupCount; g++) {
+    const members = state.players.filter(p => p.group === g).map(p => p.name);
+    if (members.length < 2) continue;
+    let rounds = [];
+
+    if (state.mode === 'double-league') {
+      const base = generateRoundRobin(members);
+      // 1. Devre: aynı turda maçlar dönüşümlü olarak Oyun 1 ve Oyun 2 alır
+      base.forEach((pairs, rIdx) => {
+        const matches = pairs.map((pr, mIdx) => ({
+          id: `g${g}_r${rIdx}_m${mIdx}_1`,
+          game: (mIdx % 2 === 0) ? 1 : 2,
+          p1: pr[0], p2: pr[1], s1: '', s2: ''
+        }));
+        rounds.push({ roundNo: rIdx + 1, matches });
+      });
+      // 2. Devre: herkes ilk devrede oynadığı oyunun tersini oynar
+      base.forEach((pairs, rIdx) => {
+        const matches = pairs.map((pr, mIdx) => ({
+          id: `g${g}_r${rIdx}_m${mIdx}_2`,
+          game: (mIdx % 2 === 0) ? 2 : 1,
+          p1: pr[0], p2: pr[1], s1: '', s2: ''
+        }));
+        rounds.push({ roundNo: base.length + rIdx + 1, matches });
+      });
+    } else if (state.mode === 'single-league') {
+      const base = generateRoundRobin(members);
+      base.forEach((pairs, rIdx) => {
+        const matches = pairs.map((pr, mIdx) => ({
+          id: `g${g}_r${rIdx}_m${mIdx}`,
+          game: 1, p1: pr[0], p2: pr[1], s1: '', s2: ''
+        }));
+        rounds.push({ roundNo: rIdx + 1, matches });
+      });
+    } else {
+      rounds = generateElimination(members, 1, `g${g}`);
+    }
+
+    state.groups.push({ name: groupLetter(g), members, rounds });
+  }
+
+  state.finals = null;
+  save();
+  switchTab('groups', document.querySelectorAll('.tab')[1]);
+}
+
+function updateScore(scope, gIdx, rIdx, mIdx, field, val) {
+  const match = scope === 'group'
+    ? state.groups[gIdx].rounds[rIdx].matches[mIdx]
+    : state.finals[gIdx].rounds[rIdx].matches[mIdx];
+  match[field] = val === '' ? '' : parseInt(val);
+  save();
+}
+
+function renderMatchCard(m, scope, gIdx, rIdx, mIdx) {
+  const gName = m.game === 1 ? state.game1 : state.game2;
+  const badgeCls = m.game === 1 ? 'badge-g1' : 'badge-g2';
+  return `<div class="match">
+    <div class="match-head">
+      <span class="badge ${badgeCls}">${gName}</span>
+    </div>
+    <div class="match-body">
+      <div class="player">${m.p1}</div>
+      <input class="score-in" type="number" min="0" value="${m.s1}" oninput="updateScore('${scope}','${gIdx}',${rIdx},${mIdx},'s1',this.value)" />
+      <span>-</span>
+      <input class="score-in" type="number" min="0" value="${m.s2}" oninput="updateScore('${scope}','${gIdx}',${rIdx},${mIdx},'s2',this.value)" />
+      <div class="player right">${m.p2}</div>
+    </div>
+  </div>`;
+}
+
+function renderMatches() {
+  const wrap = document.getElementById('groupsMatchesContainer');
+  if (!state.groups.length) {
+    wrap.innerHTML = '<div class="card"><p style="color:var(--muted); margin:0;">Henüz turnuva oluşturulmadı.</p></div>';
+    return;
+  }
+  wrap.innerHTML = state.groups.map((grp, gIdx) => {
+    const roundsHtml = grp.rounds.map((r, rIdx) => {
+      const mHtml = r.matches.map((m, mIdx) => renderMatchCard(m, 'group', gIdx, rIdx, mIdx)).join('');
+      return `<div class="round-title">${r.roundNo}. Tur</div>${mHtml}`;
+    }).join('');
+    return `<div class="card"><h2>${grp.name}</h2>${roundsHtml}</div>`;
+  }).join('');
+}
+
+function calcStandings(members, rounds, gameFilter) {
+  const map = {};
+  members.forEach(name => {
+    map[name] = { name, o: 0, g: 0, b: 0, m: 0, p: 0, av: 0 };
+  });
+  rounds.forEach(r => r.matches.forEach(m => {
+    if (m.game !== gameFilter || m.s1 === '' || m.s2 === '' || m.p2 === 'BAY') return;
+    const a = map[m.p1], b = map[m.p2];
+    if (!a || !b) return;
+    a.o++; b.o++;
+    a.av += (m.s1 - m.s2);
+    b.av += (m.s2 - m.s1);
+    if (m.s1 > m.s2) { a.g++; a.p += 3; b.m++; }
+    else if (m.s2 > m.s1) { b.g++; b.p += 3; a.m++; }
+    else { a.b++; b.b++; a.p += 1; b.p += 1; }
+  }));
+  return Object.values(map).sort((x, y) => y.p - x.p || y.av - x.av || y.g - x.g);
+}
+
+function tableHtml(rows) {
+  return `<table>
+    <tr><th>Oyuncu</th><th>O</th><th>G</th><th>B</th><th>M</th><th>Av</th><th>P</th></tr>
+    ${rows.map((r, i) => `<tr>
+      <td>${i === 0 ? '🥇 ' : ''}${r.name}</td>
+      <td>${r.o}</td><td>${r.g}</td><td>${r.b}</td><td>${r.m}</td><td>${r.av}</td><td><b>${r.p}</b></td>
+    </tr>`).join('')}
+  </table>`;
+}
+
+function renderStandings() {
+  const wrap = document.getElementById('standingsContainer');
+  if (!state.groups.length) {
+    wrap.innerHTML = '<div class="card"><p style="color:var(--muted); margin:0;">Henüz veri yok.</p></div>';
+    return;
+  }
+  wrap.innerHTML = state.groups.map(grp => {
+    const s1 = calcStandings(grp.members, grp.rounds, 1);
+    let html = `<div class="card"><h2>${grp.name}</h2>
+      <span class="badge badge-g1">${state.game1} Sıralaması</span>${tableHtml(s1)}`;
+    if (state.mode === 'double-league') {
+      const s2 = calcStandings(grp.members, grp.rounds, 2);
+      html += `<div style="margin-top:14px;"><span class="badge badge-g2">${state.game2} Sıralaması</span>${tableHtml(s2)}</div>`;
+    }
+    html += `</div>`;
+    return html;
+  }).join('');
+}
+
+function createFinals() {
+  if (!state.groups.length) return;
+  const format = document.getElementById('finalsFormat').value;
+  const g1Winners = state.groups.map(grp => calcStandings(grp.members, grp.rounds, 1)[0]?.name).filter(Boolean);
+  const g2Winners = state.mode === 'double-league'
+    ? state.groups.map(grp => calcStandings(grp.members, grp.rounds, 2)[0]?.name).filter(Boolean)
+    : [];
+
+  const buildStage = (players, gameNo, prefix) => {
+    let rounds = [];
+    if (format === 'league') {
+      const base = generateRoundRobin(players);
+      base.forEach((pairs, rIdx) => {
+        rounds.push({
+          roundNo: rIdx + 1,
+          matches: pairs.map((pr, mIdx) => ({
+            id: `${prefix}_r${rIdx}_m${mIdx}`, game: gameNo, p1: pr[0], p2: pr[1], s1: '', s2: ''
+          }))
+        });
+      });
+    } else {
+      rounds = generateElimination(players, gameNo, prefix);
+    }
+    return { players, rounds, gameNo };
+  };
+
+  state.finals = {
+    g1: buildStage(g1Winners, 1, 'fg1'),
+    g2: g2Winners.length ? buildStage(g2Winners, 2, 'fg2') : null
+  };
+  save();
+  switchTab('finals', document.querySelectorAll('.tab')[3]);
+}
+
+function renderFinals() {
+  const wrap = document.getElementById('finalsContainer');
+  if (!state.finals) return;
+  let html = '';
+  const draw = (key, title, badgeCls) => {
+    const stage = state.finals[key];
+    if (!stage) return;
+    const roundsHtml = stage.rounds.map((r, rIdx) => {
+      const mHtml = r.matches.map((m, mIdx) => renderMatchCard(m, 'finals', key, rIdx, mIdx)).join('');
+      return `<div class="round-title">${r.roundNo}. Tur</div>${mHtml}`;
+    }).join('');
+    const standings = calcStandings(stage.players, stage.rounds, stage.gameNo);
+    html += `<div class="card">
+      <h2><span class="badge ${badgeCls}">${title}</span> Şampiyonlar Grubu</h2>
+      ${roundsHtml}
+      <h3 style="margin-top:14px;">Canlı Sıralama</h3>
+      ${tableHtml(standings)}
+    </div>`;
+  };
+  draw('g1', state.game1, 'badge-g1');
+  draw('g2', state.game2, 'badge-g2');
+  wrap.innerHTML = html;
+}
+
+// Başlangıç
+document.getElementById('game1Name').value = state.game1;
+document.getElementById('game2Name').value = state.game2;
+document.getElementById('groupCount').value = state.groupCount;
+document.getElementById('formatMode').value = state.mode;
+renderSetupPlayers();
+</script>
+</body>
+</html>
