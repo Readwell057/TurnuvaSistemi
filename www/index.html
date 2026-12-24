@@ -20,9 +20,9 @@
     body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80px; }
     header {
       background: var(--card); padding: 12px 16px; border-bottom: 1px solid var(--card2);
-      position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
-    header h1 { margin: 0; font-size: 17px; }
+    header h1 { margin: 0; font-size: 16px; }
     .container { padding: 14px; max-width: 960px; margin: 0 auto; }
     .card {
       background: var(--card); border-radius: 12px; padding: 14px; margin-bottom: 14px;
@@ -105,78 +105,107 @@
     }
     .hidden { display: none !important; }
 
-    /* A4 ÖN İZLEME VE YAZDIRMA STİLİ */
-    #a4-preview-wrapper {
+    /* KAYITLI TURNUVALAR */
+    .saved-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: var(--bg); border: 1px solid var(--card2); border-radius: 8px;
+      padding: 10px; margin-top: 8px;
+    }
+    .saved-info { font-size: 13px; }
+    .saved-info small { color: var(--muted); display: block; margin-top: 2px; font-size: 11px; }
+
+    /* A4 ÖN İZLEME VE YAZDIRMA STİLİ (2 SAYFA) */
+    #a4-preview-wrapper, #a4-finals-preview-wrapper {
       overflow-x: auto; padding: 8px 0;
     }
     .a4-sheet {
-      width: 210mm; min-height: 297mm; margin: 0 auto; background: #ffffff; color: #0f172a;
-      padding: 10mm 11mm; border-radius: 6px; box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+      width: 210mm; min-height: 297mm; margin: 0 auto 18px auto; background: #ffffff; color: #0f172a;
+      padding: 11mm 12mm; border-radius: 6px; box-shadow: 0 8px 28px rgba(0,0,0,0.45);
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .a4-header {
       text-align: center; border: 1.5px solid #cbd5e1; border-radius: 8px;
-      padding: 8px 12px; margin-bottom: 8px; background: #f8fafc;
+      padding: 9px 12px; margin-bottom: 10px; background: #f8fafc;
     }
     .a4-header h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; color: #0f172a; }
-    .a4-header .sub { font-size: 11px; color: #334155; margin-top: 3px; font-weight: 600; }
+    .a4-header .sub { font-size: 11.5px; color: #334155; margin-top: 3px; font-weight: 600; }
     .a4-header .meta { font-size: 10px; color: #475569; margin-top: 2px; }
     .a4-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; flex: 1;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; align-content: start;
     }
     .a4-group {
-      border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 7px 8px;
+      border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 8px 9px;
       background: #ffffff; break-inside: avoid;
     }
     .a4-group-title {
-      font-size: 12px; font-weight: 800; color: #0f172a; text-align: center;
-      background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 5px; padding: 4px; margin-bottom: 5px;
+      font-size: 12.5px; font-weight: 800; color: #0f172a; text-align: center;
+      background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 5px; padding: 5px; margin-bottom: 6px;
     }
-    .a4-players { font-size: 9.5px; color: #334155; margin-bottom: 5px; text-align: center; }
-    .a4-table { width: 100%; border-collapse: collapse; font-size: 9.5px; margin-bottom: 6px; }
+    .a4-players { font-size: 10px; color: #334155; margin-bottom: 6px; text-align: center; }
+    .a4-table { width: 100%; border-collapse: collapse; font-size: 10px; margin-bottom: 4px; }
     .a4-table th, .a4-table td {
-      border: 1px solid #cbd5e1; padding: 3px 4px; text-align: center; color: #0f172a;
+      border: 1px solid #cbd5e1; padding: 4px 5px; text-align: center; color: #0f172a;
     }
     .a4-table th { background: #e2e8f0; font-weight: 700; }
     .a4-table td.left { text-align: left; }
     .a4-chk {
-      display: inline-block; width: 10px; height: 10px; border: 1.2px solid #334155;
-      border-radius: 2px; line-height: 8.5px; font-size: 8.5px; text-align: center; vertical-align: middle;
+      display: inline-block; width: 11px; height: 11px; border: 1.3px solid #334155;
+      border-radius: 2px; line-height: 9.5px; font-size: 9px; text-align: center; vertical-align: middle;
     }
     .a4-finals {
-      border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 7px 10px; margin-top: 8px; background: #f8fafc;
+      border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; margin-top: 10px; background: #f8fafc;
     }
-    .a4-finals h3 { margin: 0 0 5px; text-align: center; font-size: 11.5px; color: #0f172a; }
-    .a4-finals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .a4-finals h3 { margin: 0 0 6px; text-align: center; font-size: 12px; color: #0f172a; }
+    .a4-finals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .a4-final-box {
-      border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; padding: 5px 8px; font-size: 10px; text-align: center;
+      border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; padding: 6px 8px; font-size: 10.5px; text-align: center;
     }
     .a4-footer {
-      display: flex; justify-content: space-between; margin-top: 8px; padding-top: 6px;
-      border-top: 1px solid #cbd5e1; font-size: 10px; color: #334155;
+      display: flex; justify-content: space-between; margin-top: 10px; padding-top: 7px;
+      border-top: 1px solid #cbd5e1; font-size: 10.5px; color: #334155;
     }
 
     @media print {
       @page { size: A4 portrait; margin: 0; }
       body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
-      header, .tabs, #tab-students, #tab-setup, #tab-groups, #tab-standings, #tab-finals, .no-print {
-        display: none !important;
-      }
-      #tab-preview { display: block !important; padding: 0 !important; margin: 0 !important; }
+      header, .tabs, .no-print { display: none !important; }
       .container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
-      #a4-preview-wrapper { overflow: visible !important; padding: 0 !important; }
+      body.print-groups #tab-students,
+      body.print-groups #tab-setup,
+      body.print-groups #tab-groups,
+      body.print-groups #tab-standings,
+      body.print-groups #tab-finals,
+      body.print-groups #tab-saved { display: none !important; }
+      body.print-groups #tab-preview { display: block !important; }
+
+      body.print-finals #tab-students,
+      body.print-finals #tab-setup,
+      body.print-finals #tab-groups,
+      body.print-finals #tab-standings,
+      body.print-finals #tab-preview,
+      body.print-finals #tab-saved,
+      body.print-finals #finalsMainContent { display: none !important; }
+      body.print-finals #tab-finals,
+      body.print-finals #finalsA4Wrapper { display: block !important; }
+
+      #a4-preview-wrapper, #a4-finals-preview-wrapper { overflow: visible !important; padding: 0 !important; }
       .a4-sheet {
         width: 210mm !important; min-height: 297mm !important; box-shadow: none !important;
-        border-radius: 0 !important; margin: 0 !important; padding: 8mm 10mm !important;
+        border-radius: 0 !important; margin: 0 !important; padding: 9mm 11mm !important;
+        page-break-after: always; break-after: page;
       }
+      .a4-sheet:last-child { page-break-after: auto; break-after: auto; }
     }
   </style>
 </head>
-<body>
+<body class="print-groups">
 
 <header class="no-print">
   <h1>🏆 Turnuva Ustası</h1>
-  <button class="btn-danger btn-sm" onclick="resetTournamentOnly()">Turnuvayı Sıfırla</button>
+  <div style="display:flex; gap:6px;">
+    <button class="btn-success btn-sm" onclick="quickSaveTournament()">💾 Kaydet</button>
+    <button class="btn-danger btn-sm" onclick="resetTournamentOnly()">Sıfırla</button>
+  </div>
 </header>
 
 <div class="tabs no-print">
@@ -185,7 +214,8 @@
   <button class="tab" onclick="switchTab('groups', this)">3. Maçlar</button>
   <button class="tab" onclick="switchTab('standings', this)">4. Puan</button>
   <button class="tab" onclick="switchTab('finals', this)">5. Final</button>
-  <button class="tab" onclick="switchTab('preview', this)">📄 A4 / PDF</button>
+  <button class="tab" onclick="switchTab('preview', this)">📄 A4 (2 Sayfa)</button>
+  <button class="tab" onclick="switchTab('saved', this)">💾 Kayıtlar</button>
 </div>
 
 <div class="container">
@@ -194,7 +224,7 @@
     <div class="card">
       <h2>👥 Kayıtlı Öğrenci Havuzu</h2>
       <p style="font-size:12px; color:var(--muted); margin-top:0;">
-        Öğrencilerini bir kez ekle; her turnuvada sadece katılacakların yanındaki kutucuğu işaretle. Liste telefonda kalıcı olarak saklanır.
+        Öğrencilerini bir kez ekle; her turnuvada sadece katılacakların kutucuğunu işaretle. Liste telefonda kalıcı saklanır.
       </p>
       <div class="row">
         <input id="singleStudentInput" type="text" placeholder="Tek öğrenci adı yaz..." onkeydown="if(event.key==='Enter') addSingleStudent()" />
@@ -227,6 +257,8 @@
   <div id="tab-setup" class="hidden">
     <div class="card">
       <h2>Turnuva Ayarları</h2>
+      <label>Turnuva Adı (Kayıtlar ve A4 başlığı için)</label>
+      <input id="tournamentNameInput" type="text" placeholder="Örn: 5. Sınıflar Mangala & 9 Taş" value="Okul İçi Turnuva" />
       <div class="row">
         <div>
           <label>1. Oyun Adı</label>
@@ -264,56 +296,107 @@
     </div>
   </div>
 
-  <!-- 3. GRUP MAÇLARI (KUTUCUKLU KAZANAN SEÇİMİ) -->
+  <!-- 3. GRUP MAÇLARI -->
   <div id="tab-groups" class="hidden">
     <div id="groupsMatchesContainer"></div>
   </div>
 
-  <!-- 4. PUAN DURUMU -->
+  <!-- 4. PUAN DURUMU VE FİNAL EŞLEŞTİRME -->
   <div id="tab-standings" class="hidden">
     <div id="standingsContainer"></div>
     <div class="card">
-      <h3>Final Aşamasına Geç</h3>
+      <h3>Final / Üst Tur Eşleştirme</h3>
       <p style="font-size:12px; color:var(--muted); margin:0 0 8px;">
-        Her grubun <b>1. oyun birincileri</b> ayrı grupta, <b>2. oyun birincileri</b> ayrı grupta toplanır.
+        Grup birincilerini <b>otomatik</b> eşleştirebilir veya oyuncuları kendin seçerek <b>manuel</b> eşleşme oluşturabilirsin.
       </p>
-      <div class="row">
+      <div class="row" style="margin-bottom:8px;">
         <select id="finalsFormat">
           <option value="league">Şampiyonlar Ligi Usulü</option>
           <option value="elim">Eleme Usulü</option>
         </select>
-        <button class="btn-success" onclick="createFinals()">Birincileri Eşleştir</button>
+        <button class="btn-success" onclick="createFinalsAuto()">Otomatik Oluştur</button>
+      </div>
+      <button class="btn-warning" style="width:100%;" onclick="openManualFinalsBuilder()">Manuel Eşleştirme Hazırla</button>
+      <div id="manualFinalsBox" class="hidden" style="margin-top:12px; border-top:1px solid var(--card2); padding-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- 5. ŞAMPİYONLAR / FİNAL AŞAMASI -->
+  <div id="tab-finals" class="hidden">
+    <div id="finalsMainContent">
+      <div class="card no-print">
+        <div class="row">
+          <div>
+            <h2 style="margin:0;">🏆 Şampiyonlar / Final Aşaması</h2>
+            <span style="font-size:12px; color:var(--muted);">Eşleşmeleri aşağıdan yönetebilir veya A4 PDF olarak yazdırabilirsin.</span>
+          </div>
+          <button class="btn-success" style="flex:0 0 auto;" onclick="printFinalsA4()">📄 Final PDF / Yazdır</button>
+        </div>
+      </div>
+      <div id="finalsContainer">
+        <div class="card"><p style="color:var(--muted); margin:0; font-size:13px;">Henüz şampiyonlar aşaması oluşturulmadı.</p></div>
+      </div>
+    </div>
+
+    <div id="finalsA4Wrapper" class="hidden">
+      <div class="card no-print">
+        <div class="row">
+          <h3 style="margin:0;">📄 Final Eşleşmeleri A4 Ön İzleme</h3>
+          <div style="display:flex; gap:6px; justify-content:flex-end;">
+            <button class="btn-secondary btn-sm" onclick="closeFinalsA4()">← Geri Dön</button>
+            <button class="btn-success btn-sm" onclick="window.print()">Yazdır / PDF Kaydet</button>
+          </div>
+        </div>
+      </div>
+      <div id="a4-finals-preview-wrapper">
+        <div id="a4FinalsSheet" class="a4-sheet"></div>
       </div>
     </div>
   </div>
 
-  <!-- 5. ŞAMPİYONLAR -->
-  <div id="tab-finals" class="hidden">
-    <div id="finalsContainer">
-      <div class="card"><p style="color:var(--muted); margin:0; font-size:13px;">Henüz şampiyonlar aşaması oluşturulmadı.</p></div>
-    </div>
-  </div>
-
-  <!-- 6. A4 ÖN İZLEME VE PDF -->
+  <!-- 6. A4 ÖN İZLEME VE PDF (2 SAYFA) -->
   <div id="tab-preview" class="hidden">
     <div class="card no-print">
       <div class="row">
         <div>
-          <h2 style="margin:0;">📄 A4 Yazıcı / PDF Ön İzleme</h2>
-          <span style="font-size:12px; color:var(--muted);">Aşağıdaki sayfa tek bir A4'e sığacak şekilde hazırlanmıştır.</span>
+          <h2 style="margin:0;">📄 A4 Ön İzleme (2 Sayfa)</h2>
+          <span style="font-size:12px; color:var(--muted);">1. Sayfa: Sadece Grup Maçları • 2. Sayfa: Sadece Puan Durumları</span>
         </div>
-        <button class="btn-success" style="flex:0 0 auto;" onclick="window.print()">Yazdır / PDF Kaydet</button>
+        <button class="btn-success" style="flex:0 0 auto;" onclick="printGroupsA4()">Yazdır / PDF Kaydet</button>
       </div>
     </div>
     <div id="a4-preview-wrapper">
-      <div id="a4Sheet" class="a4-sheet"></div>
+      <div id="a4Page1" class="a4-sheet"></div>
+      <div id="a4Page2" class="a4-sheet"></div>
+    </div>
+  </div>
+
+  <!-- 7. KAYITLI TURNUVALAR -->
+  <div id="tab-saved" class="hidden">
+    <div class="card">
+      <h2>💾 Turnuvayı Kaydet</h2>
+      <p style="font-size:12px; color:var(--muted); margin-top:0;">
+        Mevcut turnuvayı istediğin isimle kaydet; daha sonraki günlerde kaldığın yerden devam edebilirsin.
+      </p>
+      <div class="row">
+        <input id="saveSlotName" type="text" placeholder="Örn: 5A Sınıfı - 24 Aralık" />
+        <button class="btn-success" style="flex:0 0 auto;" onclick="saveTournamentAs()">Kaydet</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Kaydedilmiş Turnuvalar (<span id="savedCount">0</span>)</h3>
+      <div id="savedList"></div>
     </div>
   </div>
 </div>
 
 <script>
-const STORAGE_KEY = 'turnuva_ustasi_v2';
+const STORAGE_KEY = 'turnuva_ustasi_v3';
+const SAVED_KEY = 'turnuva_ustasi_saved_list_v1';
+
 let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
+  title: 'Okul İçi Turnuva',
   roster: [
     { id: 'r1', name: 'Ali', selected: true },
     { id: 'r2', name: 'Buse', selected: true },
@@ -328,17 +411,101 @@ let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
   game2: '9 Taş',
   groupCount: 2,
   mode: 'double-league',
-  players: [], // {id, name, group}
-  groups: [],  // {name, members, rounds: [{roundNo, matches: [{id, game, p1, p2, winner}]}]}
+  players: [],
+  groups: [],
   finals: null
 };
+
+let savedList = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
 
 function save() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
+function saveListToDisk() {
+  localStorage.setItem(SAVED_KEY, JSON.stringify(savedList));
+}
+
+function quickSaveTournament() {
+  if (!state.groups.length) {
+    alert('Kaydetmek için önce bir turnuva oluşturmalısın.');
+    return;
+  }
+  const defaultName = `${state.title || 'Turnuva'} (${new Date().toLocaleDateString('tr-TR')})`;
+  const name = prompt('Turnuva kayıt adı:', defaultName);
+  if (!name || !name.trim()) return;
+  savedList.unshift({
+    id: 'sv_' + Date.now(),
+    name: name.trim(),
+    date: new Date().toLocaleString('tr-TR'),
+    snapshot: JSON.parse(JSON.stringify(state))
+  });
+  saveListToDisk();
+  alert('Turnuva kaydedildi! "Kayıtlar" sekmesinden istediğin zaman devam edebilirsin.');
+}
+
+function saveTournamentAs() {
+  if (!state.groups.length) {
+    alert('Önce bir turnuva oluşturmalısın.');
+    return;
+  }
+  const inp = document.getElementById('saveSlotName');
+  const name = inp.value.trim() || `${state.title || 'Turnuva'} (${new Date().toLocaleDateString('tr-TR')})`;
+  savedList.unshift({
+    id: 'sv_' + Date.now(),
+    name,
+    date: new Date().toLocaleString('tr-TR'),
+    snapshot: JSON.parse(JSON.stringify(state))
+  });
+  inp.value = '';
+  saveListToDisk();
+  renderSavedList();
+}
+
+function loadSavedTournament(id) {
+  const item = savedList.find(x => x.id === id);
+  if (!item) return;
+  if (!confirm(`"${item.name}" yüklensin mi? Mevcut kaydedilmemiş değişiklikler üzerine yazılır.`)) return;
+  state = JSON.parse(JSON.stringify(item.snapshot));
+  save();
+  document.getElementById('tournamentNameInput').value = state.title || 'Okul İçi Turnuva';
+  document.getElementById('game1Name').value = state.game1;
+  document.getElementById('game2Name').value = state.game2;
+  document.getElementById('groupCount').value = state.groupCount;
+  document.getElementById('formatMode').value = state.mode;
+  switchTab('groups', document.querySelectorAll('.tab')[2]);
+}
+
+function deleteSavedTournament(id) {
+  if (!confirm('Bu kayıt silinsin mi?')) return;
+  savedList = savedList.filter(x => x.id !== id);
+  saveListToDisk();
+  renderSavedList();
+}
+
+function renderSavedList() {
+  document.getElementById('savedCount').textContent = savedList.length;
+  const box = document.getElementById('savedList');
+  if (!savedList.length) {
+    box.innerHTML = '<p style="font-size:13px; color:var(--muted);">Henüz kaydedilmiş turnuva yok.</p>';
+    return;
+  }
+  box.innerHTML = savedList.map(item => `
+    <div class="saved-item">
+      <div class="saved-info">
+        <b>${item.name}</b>
+        <small>📅 ${item.date} • ${item.snapshot.players.length} Oyuncu • ${item.snapshot.groups.length} Grup</small>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="btn-success btn-sm" onclick="loadSavedTournament('${item.id}')">Devam Et</button>
+        <button class="btn-danger btn-sm" onclick="deleteSavedTournament('${item.id}')">Sil</button>
+      </div>
+    </div>
+  `).join('');
+}
+
 function resetTournamentOnly() {
-  if (!confirm('Kayıtlı öğrenci listen korunacak, sadece aktif turnuva sıfırlanacak. Emin misin?')) return;
+  if (!confirm('Kayıtlı öğrenci listen ve kayıtlı turnuvaların korunacak, sadece aktif ekran sıfırlanacak. Emin misin?')) return;
   state.players = [];
   state.groups = [];
   state.finals = null;
@@ -347,7 +514,7 @@ function resetTournamentOnly() {
 }
 
 function switchTab(id, btn) {
-  ['students', 'setup', 'groups', 'standings', 'finals', 'preview'].forEach(t => {
+  ['students', 'setup', 'groups', 'standings', 'finals', 'preview', 'saved'].forEach(t => {
     document.getElementById('tab-' + t).classList.toggle('hidden', t !== id);
   });
   document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
@@ -356,8 +523,13 @@ function switchTab(id, btn) {
   if (id === 'setup') { syncPlayersFromRoster(); renderSetupPlayers(); }
   if (id === 'groups') renderMatches();
   if (id === 'standings') renderStandings();
-  if (id === 'finals') renderFinals();
+  if (id === 'finals') {
+    document.getElementById('finalsMainContent').classList.remove('hidden');
+    document.getElementById('finalsA4Wrapper').classList.add('hidden');
+    renderFinals();
+  }
   if (id === 'preview') renderA4Preview();
+  if (id === 'saved') renderSavedList();
 }
 
 /* ÖĞRENCİ HAVUZU */
@@ -530,6 +702,7 @@ function generateElimination(playerNames, gameNo, prefix) {
 }
 
 function generateTournament() {
+  state.title = document.getElementById('tournamentNameInput').value.trim() || 'Okul İçi Turnuva';
   state.game1 = document.getElementById('game1Name').value.trim() || 'Mangala';
   state.game2 = document.getElementById('game2Name').value.trim() || '9 Taş';
   state.groupCount = parseInt(document.getElementById('groupCount').value) || 2;
@@ -638,7 +811,7 @@ function renderMatches() {
   }).join('');
 }
 
-/* PUAN DURUMU (Galibiyet=3, Beraberlik=1, Mağlubiyet=0) */
+/* PUAN DURUMU */
 function calcStandings(members, rounds, gameFilter) {
   const map = {};
   members.forEach(name => { map[name] = { name, o: 0, g: 0, b: 0, m: 0, p: 0 }; });
@@ -683,8 +856,26 @@ function renderStandings() {
   }).join('');
 }
 
-/* ŞAMPİYONLAR AŞAMASI */
-function createFinals() {
+/* FİNAL: OTOMATİK VE MANUEL EŞLEŞTİRME */
+function buildFinalStage(players, gameNo, prefix, format) {
+  let rounds = [];
+  if (format === 'league') {
+    const base = generateRoundRobin(players);
+    base.forEach((pairs, rIdx) => {
+      rounds.push({
+        roundNo: rIdx + 1,
+        matches: pairs.map((pr, mIdx) => ({
+          id: `${prefix}_r${rIdx}_m${mIdx}`, game: gameNo, p1: pr[0], p2: pr[1], winner: ''
+        }))
+      });
+    });
+  } else {
+    rounds = generateElimination(players, gameNo, prefix);
+  }
+  return { players, rounds, gameNo, format };
+}
+
+function createFinalsAuto() {
   if (!state.groups.length) return;
   const format = document.getElementById('finalsFormat').value;
   const g1Winners = state.groups.map(grp => calcStandings(grp.members, grp.rounds, 1)[0]?.name).filter(Boolean);
@@ -692,27 +883,55 @@ function createFinals() {
     ? state.groups.map(grp => calcStandings(grp.members, grp.rounds, 2)[0]?.name).filter(Boolean)
     : [];
 
-  const buildStage = (players, gameNo, prefix) => {
-    let rounds = [];
-    if (format === 'league') {
-      const base = generateRoundRobin(players);
-      base.forEach((pairs, rIdx) => {
-        rounds.push({
-          roundNo: rIdx + 1,
-          matches: pairs.map((pr, mIdx) => ({
-            id: `${prefix}_r${rIdx}_m${mIdx}`, game: gameNo, p1: pr[0], p2: pr[1], winner: ''
-          }))
-        });
-      });
-    } else {
-      rounds = generateElimination(players, gameNo, prefix);
-    }
-    return { players, rounds, gameNo };
-  };
-
   state.finals = {
-    g1: buildStage(g1Winners, 1, 'fg1'),
-    g2: g2Winners.length ? buildStage(g2Winners, 2, 'fg2') : null
+    g1: buildFinalStage(g1Winners, 1, 'fg1', format),
+    g2: g2Winners.length ? buildFinalStage(g2Winners, 2, 'fg2', format) : null
+  };
+  save();
+  switchTab('finals', document.querySelectorAll('.tab')[4]);
+}
+
+function openManualFinalsBuilder() {
+  if (!state.groups.length) return;
+  const box = document.getElementById('manualFinalsBox');
+  box.classList.remove('hidden');
+  const allNames = state.players.map(p => p.name);
+  const g1Default = new Set(state.groups.map(grp => calcStandings(grp.members, grp.rounds, 1)[0]?.name).filter(Boolean));
+  const g2Default = new Set(state.mode === 'double-league'
+    ? state.groups.map(grp => calcStandings(grp.members, grp.rounds, 2)[0]?.name).filter(Boolean)
+    : []);
+
+  const checksHtml = (cls, defSet) => allNames.map(n => `
+    <label style="display:inline-flex; align-items:center; gap:5px; margin:4px 8px 4px 0; color:var(--text); font-size:13px;">
+      <input type="checkbox" class="${cls}" value="${n}" ${defSet.has(n) ? 'checked' : ''} style="width:16px; height:16px;" /> ${n}
+    </label>
+  `).join('');
+
+  box.innerHTML = `
+    <div style="margin-bottom:8px;">
+      <span class="badge badge-g1">${state.game1} Finalistlerini Seç</span>
+      <div style="margin-top:4px;">${checksHtml('mf-g1', g1Default)}</div>
+    </div>
+    ${state.mode === 'double-league' ? `
+    <div style="margin-bottom:8px;">
+      <span class="badge badge-g2">${state.game2} Finalistlerini Seç</span>
+      <div style="margin-top:4px;">${checksHtml('mf-g2', g2Default)}</div>
+    </div>` : ''}
+    <button class="btn-success" style="width:100%;" onclick="applyManualFinals()">Manuel Eşleşmeyi Başlat</button>
+  `;
+}
+
+function applyManualFinals() {
+  const format = document.getElementById('finalsFormat').value;
+  const g1List = Array.from(document.querySelectorAll('.mf-g1:checked')).map(el => el.value);
+  const g2List = Array.from(document.querySelectorAll('.mf-g2:checked')).map(el => el.value);
+  if (g1List.length < 2 && g2List.length < 2) {
+    alert('En az bir oyunda 2 finalist seçmelisin.');
+    return;
+  }
+  state.finals = {
+    g1: g1List.length >= 2 ? buildFinalStage(g1List, 1, 'mfg1', format) : null,
+    g2: g2List.length >= 2 ? buildFinalStage(g2List, 2, 'mfg2', format) : null
   };
   save();
   switchTab('finals', document.querySelectorAll('.tab')[4]);
@@ -720,7 +939,10 @@ function createFinals() {
 
 function renderFinals() {
   const wrap = document.getElementById('finalsContainer');
-  if (!state.finals) return;
+  if (!state.finals) {
+    wrap.innerHTML = '<div class="card"><p style="color:var(--muted); margin:0; font-size:13px;">Henüz şampiyonlar aşaması oluşturulmadı. "Puan" sekmesinden otomatik veya manuel oluşturabilirsin.</p></div>';
+    return;
+  }
   let html = '';
   const draw = (key, title, badgeCls) => {
     const stage = state.finals[key];
@@ -742,52 +964,145 @@ function renderFinals() {
   wrap.innerHTML = html;
 }
 
-/* A4 ÖN İZLEME */
+/* FİNAL A4 ÖN İZLEME VE YAZDIRMA */
+function printFinalsA4() {
+  if (!state.finals) { alert('Önce final aşamasını oluşturun.'); return; }
+  document.body.classList.remove('print-groups');
+  document.body.classList.add('print-finals');
+  document.getElementById('finalsMainContent').classList.add('hidden');
+  document.getElementById('finalsA4Wrapper').classList.remove('hidden');
+
+  const today = new Date().toLocaleDateString('tr-TR');
+  const buildBlock = (key, title) => {
+    const stage = state.finals[key];
+    if (!stage) return '';
+    const mRows = stage.rounds.map(r => r.matches.map((m, idx) => `
+      <tr>
+        <td>${idx === 0 ? r.roundNo + '. TUR' : ''}</td>
+        <td class="left">${m.p1} - ${m.p2}</td>
+        <td><span class="a4-chk">${m.winner === 'p1' ? '✓' : ''}</span></td>
+        <td><span class="a4-chk">${m.winner === 'p2' ? '✓' : ''}</span></td>
+      </tr>
+    `).join('')).join('');
+    const stRows = calcStandings(stage.players, stage.rounds, stage.gameNo).map((x, i) => `
+      <tr>
+        <td class="left">${i === 0 ? '🥇 ' : ''}${x.name}</td>
+        <td>${x.o}</td><td>${x.g}</td><td>${x.b}</td><td>${x.m}</td><td><b>${x.p}</b></td>
+      </tr>
+    `).join('');
+    return `
+      <div class="a4-group">
+        <div class="a4-group-title">${title.toUpperCase()} ŞAMPİYONLAR GRUBU</div>
+        <div class="a4-players"><b>Finalistler:</b> ${stage.players.join(', ')}</div>
+        <table class="a4-table">
+          <tr><th>Tur</th><th>Eşleşme</th><th>1.</th><th>2.</th></tr>
+          ${mRows}
+        </table>
+        <div style="font-size:10px; font-weight:700; margin:6px 0 2px;">Canlı Sıralama</div>
+        <table class="a4-table">
+          <tr><th>Oyuncu</th><th>O</th><th>G</th><th>B</th><th>M</th><th>P</th></tr>
+          ${stRows}
+        </table>
+      </div>
+    `;
+  };
+
+  document.getElementById('a4FinalsSheet').innerHTML = `
+    <div>
+      <div class="a4-header">
+        <h1>${(state.title || 'TURNUVA').toUpperCase()} - ŞAMPİYONLAR FİNALİ</h1>
+        <div class="sub">🏆 ${state.game1.toUpperCase()} & ${state.game2.toUpperCase()} FİNAL EŞLEŞMELERİ</div>
+        <div class="meta">Tarih: ${today}</div>
+      </div>
+      <div class="a4-grid">
+        ${buildBlock('g1', state.game1)}
+        ${buildBlock('g2', state.game2)}
+      </div>
+    </div>
+    <div class="a4-footer">
+      <div>Hakem / Düzenleyen İmza: _____________________</div>
+      <div>Onay / Tarih: _____________________</div>
+    </div>
+  `;
+}
+
+function closeFinalsA4() {
+  document.getElementById('finalsA4Wrapper').classList.add('hidden');
+  document.getElementById('finalsMainContent').classList.remove('hidden');
+}
+
+/* GRUP A4 ÖN İZLEME: 2 SAYFA (1. SAYFA MAÇLAR, 2. SAYFA PUAN DURUMU) */
+function printGroupsA4() {
+  document.body.classList.remove('print-finals');
+  document.body.classList.add('print-groups');
+  window.print();
+}
+
 function renderA4Preview() {
-  const sheet = document.getElementById('a4Sheet');
+  const p1 = document.getElementById('a4Page1');
+  const p2 = document.getElementById('a4Page2');
   if (!state.groups.length) {
-    sheet.innerHTML = '<p style="text-align:center; padding:40px; color:#475569;">Önce bir turnuva başlatın.</p>';
+    p1.innerHTML = '<p style="text-align:center; padding:40px; color:#475569;">Önce bir turnuva başlatın.</p>';
+    p2.innerHTML = '';
     return;
   }
   const today = new Date().toLocaleDateString('tr-TR');
   const formatText = state.mode === 'double-league' ? 'Çift Oyunlu Lig Usulü'
     : (state.mode === 'single-league' ? 'Tek Oyunlu Lig Usulü' : 'Eleme Usulü');
 
-  const groupsHtml = state.groups.map(grp => {
+  // 1. SAYFA: SADECE GRUP MAÇLARI
+  const matchesGroupsHtml = state.groups.map(grp => {
     const rows = grp.rounds.map(r => r.matches.map((m, idx) => {
       const gLabel = m.game === 1 ? state.game1 : state.game2;
-      const c1 = m.winner === 'p1' ? '✓' : '';
-      const c2 = m.winner === 'p2' ? '✓' : '';
       return `<tr>
         <td>${idx === 0 ? r.roundNo + '. TUR' : ''}</td>
         <td class="left">${m.p1} - ${m.p2}</td>
         <td>[${gLabel}]</td>
-        <td><span class="a4-chk">${c1}</span></td>
-        <td><span class="a4-chk">${c2}</span></td>
+        <td><span class="a4-chk">${m.winner === 'p1' ? '✓' : ''}</span></td>
+        <td><span class="a4-chk">${m.winner === 'p2' ? '✓' : ''}</span></td>
       </tr>`;
     }).join('')).join('');
-
-    const s1 = calcStandings(grp.members, grp.rounds, 1);
-    const s1Rows = s1.map(x => `<tr><td class="left">${x.name}</td><td>${x.o}</td><td>${x.g}</td><td>${x.b}</td><td>${x.m}</td><td><b>${x.p}</b></td></tr>`).join('');
-
-    let s2Table = '';
-    if (state.mode === 'double-league') {
-      const s2 = calcStandings(grp.members, grp.rounds, 2);
-      const s2Rows = s2.map(x => `<tr><td class="left">${x.name}</td><td>${x.o}</td><td>${x.g}</td><td>${x.b}</td><td>${x.m}</td><td><b>${x.p}</b></td></tr>`).join('');
-      s2Table = `<div style="font-size:9.5px; font-weight:700; margin:3px 0 2px;">${state.game2} Puan Durumu</div>
-      <table class="a4-table">
-        <tr><th>Oyuncu</th><th>O</th><th>G</th><th>B</th><th>M</th><th>P</th></tr>${s2Rows}
-      </table>`;
-    }
-
     return `<div class="a4-group">
-      <div class="a4-group-title">${grp.name.toUpperCase()} MAÇLARI VE PUAN DURUMU</div>
+      <div class="a4-group-title">${grp.name.toUpperCase()} MAÇLARI</div>
       <div class="a4-players"><b>Katılımcılar:</b> ${grp.members.join(', ')}</div>
       <table class="a4-table">
         <tr><th>Tur</th><th>Eşleşme</th><th>Oyun</th><th>1.</th><th>2.</th></tr>
         ${rows}
       </table>
-      <div style="font-size:9.5px; font-weight:700; margin:2px 0;">${state.game1} Puan Durumu</div>
+    </div>`;
+  }).join('');
+
+  p1.innerHTML = `
+    <div>
+      <div class="a4-header">
+        <h1>${(state.title || 'TURNUVA').toUpperCase()} - GRUP MAÇLARI</h1>
+        <div class="sub">🏆 Oyunlar: ${state.game1.toUpperCase()} & ${state.game2.toUpperCase()} | Format: ${formatText}</div>
+        <div class="meta">Tarih: ${today} • Katılımcı: ${state.players.length} • Grup: ${state.groups.length} • <b>Sayfa 1 / 2</b></div>
+      </div>
+      <div class="a4-grid">${matchesGroupsHtml}</div>
+    </div>
+    <div class="a4-footer">
+      <div>Hakem / Düzenleyen İmza: _____________________</div>
+      <div>Sayfa 1 / 2 • Grup Maçları</div>
+    </div>
+  `;
+
+  // 2. SAYFA: SADECE PUAN DURUMLARI VE BİRİNCİLER
+  const standingsGroupsHtml = state.groups.map(grp => {
+    const s1 = calcStandings(grp.members, grp.rounds, 1);
+    const s1Rows = s1.map((x, i) => `<tr><td class="left">${i === 0 ? '🥇 ' : ''}${x.name}</td><td>${x.o}</td><td>${x.g}</td><td>${x.b}</td><td>${x.m}</td><td><b>${x.p}</b></td></tr>`).join('');
+    let s2Table = '';
+    if (state.mode === 'double-league') {
+      const s2 = calcStandings(grp.members, grp.rounds, 2);
+      const s2Rows = s2.map((x, i) => `<tr><td class="left">${i === 0 ? '🥇 ' : ''}${x.name}</td><td>${x.o}</td><td>${x.g}</td><td>${x.b}</td><td>${x.m}</td><td><b>${x.p}</b></td></tr>`).join('');
+      s2Table = `<div style="font-size:10.5px; font-weight:700; margin:8px 0 3px;">${state.game2} Puan Durumu</div>
+      <table class="a4-table">
+        <tr><th>Oyuncu</th><th>O</th><th>G</th><th>B</th><th>M</th><th>P</th></tr>${s2Rows}
+      </table>`;
+    }
+    return `<div class="a4-group">
+      <div class="a4-group-title">${grp.name.toUpperCase()} PUAN DURUMU</div>
+      <div style="font-size:10.5px; font-weight:700; margin:2px 0 3px;">${state.game1} Puan Durumu</div>
       <table class="a4-table">
         <tr><th>Oyuncu</th><th>O</th><th>G</th><th>B</th><th>M</th><th>P</th></tr>${s1Rows}
       </table>
@@ -800,14 +1115,14 @@ function renderA4Preview() {
     ? state.groups.map(grp => `${grp.name} 1.si: ${calcStandings(grp.members, grp.rounds, 2)[0]?.name || '-'}`).join('  |  ')
     : '-';
 
-  sheet.innerHTML = `
+  p2.innerHTML = `
     <div>
       <div class="a4-header">
-        <h1>TURNUVA GRUPLARI VE MAÇ ÇİZELGESİ</h1>
-        <div class="sub">🏆 Oyunlar: ${state.game1.toUpperCase()} & ${state.game2.toUpperCase()} | Format: ${formatText}</div>
-        <div class="meta">Tarih: ${today} • Katılımcı Sayısı: ${state.players.length} • Grup Sayısı: ${state.groups.length}</div>
+        <h1>${(state.title || 'TURNUVA').toUpperCase()} - PUAN DURUMLARI</h1>
+        <div class="sub">📊 Grup Sıralamaları ve Şampiyonlar Aşaması Özeti</div>
+        <div class="meta">Tarih: ${today} • <b>Sayfa 2 / 2</b></div>
       </div>
-      <div class="a4-grid">${groupsHtml}</div>
+      <div class="a4-grid">${standingsGroupsHtml}</div>
       <div class="a4-finals">
         <h3>ŞAMPİYONLAR AŞAMASI (GRUP BİRİNCİLERİ)</h3>
         <div class="a4-finals-grid">
@@ -817,13 +1132,14 @@ function renderA4Preview() {
       </div>
     </div>
     <div class="a4-footer">
-      <div>Hakem / Düzenleyen İmza: _____________________</div>
       <div>Onay / Tarih: _____________________</div>
+      <div>Sayfa 2 / 2 • Puan Durumları</div>
     </div>
   `;
 }
 
 // Başlangıç
+document.getElementById('tournamentNameInput').value = state.title || 'Okul İçi Turnuva';
 document.getElementById('game1Name').value = state.game1;
 document.getElementById('game2Name').value = state.game2;
 document.getElementById('groupCount').value = state.groupCount;
