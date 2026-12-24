@@ -1,0 +1,6 @@
+{
+  "appId": "com.turnuva.eslestirme",
+  "appName": "Turnuva Ustası",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
