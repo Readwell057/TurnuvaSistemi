@@ -1,6 +1,6 @@
 {
   "name": "turnuva-eslestirme",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Mangala ve 9 Tas Ciftli Turnuva Eslestirme Sistemi",
   "scripts": {
     "build": "echo 'Static web app ready'"

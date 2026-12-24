@@ -12,37 +12,33 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --game1: #f59e0b; /* Mangala rengi */
-      --game2: #10b981; /* 9 Taş rengi */
+      --game1: #f59e0b;
+      --game2: #10b981;
       --danger: #ef4444;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      margin: 0; background: var(--bg); color: var(--text);
-      padding-bottom: 80px;
-    }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80px; }
     header {
-      background: var(--card); padding: 14px 16px; border-bottom: 1px solid var(--card2);
+      background: var(--card); padding: 12px 16px; border-bottom: 1px solid var(--card2);
       position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center;
     }
-    header h1 { margin: 0; font-size: 18px; }
-    .container { padding: 16px; max-width: 900px; margin: 0 auto; }
+    header h1 { margin: 0; font-size: 17px; }
+    .container { padding: 14px; max-width: 960px; margin: 0 auto; }
     .card {
-      background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 16px;
+      background: var(--card); border-radius: 12px; padding: 14px; margin-bottom: 14px;
       border: 1px solid var(--card2);
     }
-    h2, h3 { margin-top: 0; font-size: 16px; }
-    label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
-    input, select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--card2);
+    h2, h3 { margin-top: 0; font-size: 15px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 4px; }
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--card2);
       background: var(--bg); color: var(--text); font-size: 14px;
     }
-    .row { display: flex; gap: 10px; }
+    .row { display: flex; gap: 8px; align-items: center; }
     .row > * { flex: 1; }
     button {
       background: var(--primary); color: #fff; border: none; border-radius: 8px;
-      padding: 10px 14px; font-size: 14px; font-weight: 600; cursor: pointer;
+      padding: 9px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
     button:active { opacity: 0.85; }
     .btn-secondary { background: var(--card2); }
@@ -51,77 +47,205 @@
     .btn-danger { background: var(--danger); }
     .btn-sm { padding: 6px 10px; font-size: 12px; }
     .tabs {
-      display: flex; gap: 6px; overflow-x: auto; padding: 10px 16px; background: var(--card);
-      border-bottom: 1px solid var(--card2); position: sticky; top: 53px; z-index: 9;
+      display: flex; gap: 6px; overflow-x: auto; padding: 10px 14px; background: var(--card);
+      border-bottom: 1px solid var(--card2); position: sticky; top: 49px; z-index: 9;
     }
     .tab {
-      background: var(--bg); color: var(--muted); padding: 8px 14px; border-radius: 999px;
-      font-size: 13px; white-space: nowrap; border: 1px solid var(--card2);
+      background: var(--bg); color: var(--muted); padding: 7px 12px; border-radius: 999px;
+      font-size: 12px; white-space: nowrap; border: 1px solid var(--card2);
     }
     .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .badge {
-      display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;
+      display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700;
     }
     .badge-g1 { background: rgba(245, 158, 11, 0.2); color: var(--game1); }
     .badge-g2 { background: rgba(16, 185, 129, 0.2); color: var(--game2); }
+    .student-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--bg); border: 1px solid var(--card2); border-radius: 8px;
+      padding: 8px 10px; margin-top: 6px; font-size: 14px;
+    }
+    .student-item label {
+      display: flex; align-items: center; gap: 8px; margin: 0; color: var(--text);
+      font-size: 14px; cursor: pointer; flex: 1;
+    }
+    .student-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--game2); }
     .match {
       background: var(--bg); border: 1px solid var(--card2); border-radius: 10px;
       padding: 10px; margin-bottom: 8px;
     }
     .match-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .match-body { display: flex; align-items: center; gap: 8px; }
-    .player { flex: 1; font-size: 14px; font-weight: 600; }
-    .player.right { text-align: right; }
-    .score-in { width: 48px !important; text-align: center; padding: 6px !important; font-weight: bold; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
-    th, td { padding: 6px 4px; text-align: center; border-bottom: 1px solid var(--card2); }
+    .win-grid { display: flex; gap: 6px; align-items: stretch; }
+    .win-btn {
+      flex: 1; background: var(--card); border: 2px solid var(--card2); color: var(--text);
+      border-radius: 8px; padding: 9px 6px; font-size: 13px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center; gap: 5px; cursor: pointer;
+    }
+    .win-btn.selected {
+      background: rgba(16, 185, 129, 0.22); border-color: var(--game2); color: #ecfdf5;
+    }
+    .draw-btn {
+      background: var(--card); border: 2px solid var(--card2); color: var(--muted);
+      border-radius: 8px; padding: 6px 8px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .draw-btn.selected {
+      background: rgba(245, 158, 11, 0.25); border-color: var(--game1); color: var(--game1);
+    }
+    .chk-box {
+      display: inline-block; width: 14px; height: 14px; border: 1.5px solid currentColor;
+      border-radius: 3px; text-align: center; line-height: 11px; font-size: 11px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+    th, td { padding: 5px 4px; text-align: center; border-bottom: 1px solid var(--card2); }
     th:first-child, td:first-child { text-align: left; }
-    .round-title { font-size: 13px; color: var(--muted); margin: 12px 0 6px; font-weight: 600; }
+    .round-title { font-size: 12px; color: var(--muted); margin: 10px 0 6px; font-weight: 700; }
     .chip {
       display: inline-flex; align-items: center; gap: 6px; background: var(--bg);
-      border: 1px solid var(--card2); padding: 6px 10px; border-radius: 8px; margin: 4px 4px 0 0; font-size: 13px;
+      border: 1px solid var(--card2); padding: 5px 8px; border-radius: 8px; margin: 4px 4px 0 0; font-size: 12px;
     }
     .hidden { display: none !important; }
+
+    /* A4 ÖN İZLEME VE YAZDIRMA STİLİ */
+    #a4-preview-wrapper {
+      overflow-x: auto; padding: 8px 0;
+    }
+    .a4-sheet {
+      width: 210mm; min-height: 297mm; margin: 0 auto; background: #ffffff; color: #0f172a;
+      padding: 10mm 11mm; border-radius: 6px; box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .a4-header {
+      text-align: center; border: 1.5px solid #cbd5e1; border-radius: 8px;
+      padding: 8px 12px; margin-bottom: 8px; background: #f8fafc;
+    }
+    .a4-header h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; color: #0f172a; }
+    .a4-header .sub { font-size: 11px; color: #334155; margin-top: 3px; font-weight: 600; }
+    .a4-header .meta { font-size: 10px; color: #475569; margin-top: 2px; }
+    .a4-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; flex: 1;
+    }
+    .a4-group {
+      border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 7px 8px;
+      background: #ffffff; break-inside: avoid;
+    }
+    .a4-group-title {
+      font-size: 12px; font-weight: 800; color: #0f172a; text-align: center;
+      background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 5px; padding: 4px; margin-bottom: 5px;
+    }
+    .a4-players { font-size: 9.5px; color: #334155; margin-bottom: 5px; text-align: center; }
+    .a4-table { width: 100%; border-collapse: collapse; font-size: 9.5px; margin-bottom: 6px; }
+    .a4-table th, .a4-table td {
+      border: 1px solid #cbd5e1; padding: 3px 4px; text-align: center; color: #0f172a;
+    }
+    .a4-table th { background: #e2e8f0; font-weight: 700; }
+    .a4-table td.left { text-align: left; }
+    .a4-chk {
+      display: inline-block; width: 10px; height: 10px; border: 1.2px solid #334155;
+      border-radius: 2px; line-height: 8.5px; font-size: 8.5px; text-align: center; vertical-align: middle;
+    }
+    .a4-finals {
+      border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 7px 10px; margin-top: 8px; background: #f8fafc;
+    }
+    .a4-finals h3 { margin: 0 0 5px; text-align: center; font-size: 11.5px; color: #0f172a; }
+    .a4-finals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .a4-final-box {
+      border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; padding: 5px 8px; font-size: 10px; text-align: center;
+    }
+    .a4-footer {
+      display: flex; justify-content: space-between; margin-top: 8px; padding-top: 6px;
+      border-top: 1px solid #cbd5e1; font-size: 10px; color: #334155;
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
+      header, .tabs, #tab-students, #tab-setup, #tab-groups, #tab-standings, #tab-finals, .no-print {
+        display: none !important;
+      }
+      #tab-preview { display: block !important; padding: 0 !important; margin: 0 !important; }
+      .container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      #a4-preview-wrapper { overflow: visible !important; padding: 0 !important; }
+      .a4-sheet {
+        width: 210mm !important; min-height: 297mm !important; box-shadow: none !important;
+        border-radius: 0 !important; margin: 0 !important; padding: 8mm 10mm !important;
+      }
+    }
   </style>
 </head>
 <body>
 
-<header>
+<header class="no-print">
   <h1>🏆 Turnuva Ustası</h1>
-  <button class="btn-danger btn-sm" onclick="resetAll()">Sıfırla</button>
+  <button class="btn-danger btn-sm" onclick="resetTournamentOnly()">Turnuvayı Sıfırla</button>
 </header>
 
-<div class="tabs">
-  <button class="tab active" onclick="switchTab('setup', this)">1. Kurulum</button>
-  <button class="tab" onclick="switchTab('groups', this)">2. Grup Maçları</button>
-  <button class="tab" onclick="switchTab('standings', this)">3. Puan Durumu</button>
-  <button class="tab" onclick="switchTab('finals', this)">4. Şampiyonlar</button>
+<div class="tabs no-print">
+  <button class="tab active" onclick="switchTab('students', this)">1. Öğrenciler</button>
+  <button class="tab" onclick="switchTab('setup', this)">2. Kurulum</button>
+  <button class="tab" onclick="switchTab('groups', this)">3. Maçlar</button>
+  <button class="tab" onclick="switchTab('standings', this)">4. Puan</button>
+  <button class="tab" onclick="switchTab('finals', this)">5. Final</button>
+  <button class="tab" onclick="switchTab('preview', this)">📄 A4 / PDF</button>
 </div>
 
 <div class="container">
-  <!-- KURULUM -->
-  <div id="tab-setup">
+  <!-- 1. KAYITLI ÖĞRENCİLER -->
+  <div id="tab-students">
+    <div class="card">
+      <h2>👥 Kayıtlı Öğrenci Havuzu</h2>
+      <p style="font-size:12px; color:var(--muted); margin-top:0;">
+        Öğrencilerini bir kez ekle; her turnuvada sadece katılacakların yanındaki kutucuğu işaretle. Liste telefonda kalıcı olarak saklanır.
+      </p>
+      <div class="row">
+        <input id="singleStudentInput" type="text" placeholder="Tek öğrenci adı yaz..." onkeydown="if(event.key==='Enter') addSingleStudent()" />
+        <button style="flex:0 0 auto;" onclick="addSingleStudent()">Ekle</button>
+      </div>
+      <label style="margin-top:10px;">Veya her satıra bir isim yazarak toplu ekle:</label>
+      <textarea id="bulkStudentsInput" rows="3" placeholder="Ali&#10;Buse&#10;Ceylin&#10;Derya"></textarea>
+      <div class="row" style="margin-top:8px;">
+        <button class="btn-secondary" onclick="addBulkStudents()">Toplu Kaydet</button>
+        <button class="btn-danger" onclick="clearAllStudents()">Listeyi Temizle</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="margin-bottom:8px;">
+        <h3 style="margin:0;">Kayıtlı Liste (<span id="rosterCount">0</span>)</h3>
+        <div style="display:flex; gap:6px; justify-content:flex-end;">
+          <button class="btn-success btn-sm" onclick="toggleAllSelected(true)">Tümünü Seç</button>
+          <button class="btn-secondary btn-sm" onclick="toggleAllSelected(false)">Seçimi Kaldır</button>
+        </div>
+      </div>
+      <div id="rosterList"></div>
+      <button class="btn-warning" style="width:100%; margin-top:12px;" onclick="goToSetupWithSelected()">
+        Seçili Öğrencilerle Kuruluma Geç →
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. KURULUM -->
+  <div id="tab-setup" class="hidden">
     <div class="card">
       <h2>Turnuva Ayarları</h2>
       <div class="row">
         <div>
           <label>1. Oyun Adı</label>
-          <input id="game1Name" value="Mangala" />
+          <input id="game1Name" type="text" value="Mangala" />
         </div>
         <div>
           <label>2. Oyun Adı</label>
-          <input id="game2Name" value="9 Taş" />
+          <input id="game2Name" type="text" value="9 Taş" />
         </div>
       </div>
       <div class="row">
         <div>
           <label>Grup Sayısı</label>
-          <input id="groupCount" type="number" min="1" max="16" value="2" />
+          <input id="groupCount" type="number" min="1" max="16" value="2" onchange="renderSetupPlayers()" />
         </div>
         <div>
           <label>Format</label>
           <select id="formatMode">
-            <option value="double-league">Çift Oyunlu Lig (Herkes 2 oyunu oynar)</option>
+            <option value="double-league">Çift Oyunlu Lig (2 oyunu da oynar)</option>
             <option value="single-league">Tek Oyunlu Lig</option>
             <option value="elimination">Eleme Usulü</option>
           </select>
@@ -130,37 +254,28 @@
     </div>
 
     <div class="card">
-      <h2>Katılımcılar</h2>
-      <label>Her satıra bir isim yazarak toplu ekleyebilirsin:</label>
-      <textarea id="bulkPlayers" rows="4" placeholder="Ali&#10;Buse&#10;Ceylin&#10;Derya&#10;Hasan&#10;Fatma&#10;Emre&#10;Zeynep"></textarea>
-      <div class="row" style="margin-top:10px;">
-        <button class="btn-secondary" onclick="addBulkPlayers()">İsimleri Ekle</button>
-        <button class="btn-warning" onclick="distributeRandom()">Rastgele Dağıt</button>
+      <div class="row" style="margin-bottom:8px;">
+        <h2 style="margin:0;">Seçili Katılımcılar (<span id="selectedCount">0</span>)</h2>
+        <button class="btn-warning btn-sm" style="flex:0 0 auto;" onclick="distributeRandom()">Rastgele Dağıt</button>
       </div>
-      <div id="playerList" style="margin-top:12px;"></div>
-    </div>
-
-    <div class="card">
-      <h2>Manuel Grup Dağılımı & Başlat</h2>
-      <div id="manualGroupsPreview" style="font-size:13px; color:var(--muted); margin-bottom:12px;">
-        Önce katılımcıları ekleyin.
-      </div>
-      <button class="btn-success" style="width:100%;" onclick="generateTournament()">Turnuvayı Oluştur / Yenile</button>
+      <div id="playerList"></div>
+      <div id="manualGroupsPreview" style="font-size:12px; color:var(--muted); margin-top:10px;"></div>
+      <button class="btn-success" style="width:100%; margin-top:12px;" onclick="generateTournament()">Turnuvayı Başlat / Yenile</button>
     </div>
   </div>
 
-  <!-- GRUP MAÇLARI -->
+  <!-- 3. GRUP MAÇLARI (KUTUCUKLU KAZANAN SEÇİMİ) -->
   <div id="tab-groups" class="hidden">
     <div id="groupsMatchesContainer"></div>
   </div>
 
-  <!-- PUAN DURUMU -->
+  <!-- 4. PUAN DURUMU -->
   <div id="tab-standings" class="hidden">
     <div id="standingsContainer"></div>
-    <div class="card" id="createFinalsCard">
+    <div class="card">
       <h3>Final Aşamasına Geç</h3>
-      <p style="font-size:13px; color:var(--muted); margin:0 0 10px;">
-        Her grubun <b>1. oyun birincileri</b> ayrı bir grupta, <b>2. oyun birincileri</b> ayrı bir grupta toplanır.
+      <p style="font-size:12px; color:var(--muted); margin:0 0 8px;">
+        Her grubun <b>1. oyun birincileri</b> ayrı grupta, <b>2. oyun birincileri</b> ayrı grupta toplanır.
       </p>
       <div class="row">
         <select id="finalsFormat">
@@ -172,61 +287,165 @@
     </div>
   </div>
 
-  <!-- ŞAMPİYONLAR -->
+  <!-- 5. ŞAMPİYONLAR -->
   <div id="tab-finals" class="hidden">
     <div id="finalsContainer">
-      <div class="card"><p style="color:var(--muted); margin:0;">Henüz şampiyonlar aşaması oluşturulmadı. "Puan Durumu" sekmesinden birincileri eşleştirebilirsin.</p></div>
+      <div class="card"><p style="color:var(--muted); margin:0; font-size:13px;">Henüz şampiyonlar aşaması oluşturulmadı.</p></div>
+    </div>
+  </div>
+
+  <!-- 6. A4 ÖN İZLEME VE PDF -->
+  <div id="tab-preview" class="hidden">
+    <div class="card no-print">
+      <div class="row">
+        <div>
+          <h2 style="margin:0;">📄 A4 Yazıcı / PDF Ön İzleme</h2>
+          <span style="font-size:12px; color:var(--muted);">Aşağıdaki sayfa tek bir A4'e sığacak şekilde hazırlanmıştır.</span>
+        </div>
+        <button class="btn-success" style="flex:0 0 auto;" onclick="window.print()">Yazdır / PDF Kaydet</button>
+      </div>
+    </div>
+    <div id="a4-preview-wrapper">
+      <div id="a4Sheet" class="a4-sheet"></div>
     </div>
   </div>
 </div>
 
 <script>
-const STORAGE_KEY = 'turnuva_ustasi_v1';
+const STORAGE_KEY = 'turnuva_ustasi_v2';
 let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
+  roster: [
+    { id: 'r1', name: 'Ali', selected: true },
+    { id: 'r2', name: 'Buse', selected: true },
+    { id: 'r3', name: 'Ceylin', selected: true },
+    { id: 'r4', name: 'Derya', selected: true },
+    { id: 'r5', name: 'Hasan', selected: true },
+    { id: 'r6', name: 'Fatma', selected: true },
+    { id: 'r7', name: 'Emre', selected: true },
+    { id: 'r8', name: 'Zeynep', selected: true }
+  ],
   game1: 'Mangala',
   game2: '9 Taş',
   groupCount: 2,
   mode: 'double-league',
   players: [], // {id, name, group}
-  groups: [],  // {name, rounds: [ {roundNo, matches: [{id, game, p1, p2, s1, s2}]} ]}
-  finals: null // {format, g1: {name, players, rounds, standings}, g2: {...}}
+  groups: [],  // {name, members, rounds: [{roundNo, matches: [{id, game, p1, p2, winner}]}]}
+  finals: null
 };
 
 function save() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
-function resetAll() {
-  if (!confirm('Tüm turnuva verileri silinecek. Emin misin?')) return;
-  localStorage.removeItem(STORAGE_KEY);
-  location.reload();
+function resetTournamentOnly() {
+  if (!confirm('Kayıtlı öğrenci listen korunacak, sadece aktif turnuva sıfırlanacak. Emin misin?')) return;
+  state.players = [];
+  state.groups = [];
+  state.finals = null;
+  save();
+  switchTab('students', document.querySelectorAll('.tab')[0]);
 }
 
 function switchTab(id, btn) {
-  ['setup', 'groups', 'standings', 'finals'].forEach(t => {
+  ['students', 'setup', 'groups', 'standings', 'finals', 'preview'].forEach(t => {
     document.getElementById('tab-' + t).classList.toggle('hidden', t !== id);
   });
   document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
+  if (id === 'students') renderRoster();
+  if (id === 'setup') { syncPlayersFromRoster(); renderSetupPlayers(); }
   if (id === 'groups') renderMatches();
   if (id === 'standings') renderStandings();
   if (id === 'finals') renderFinals();
+  if (id === 'preview') renderA4Preview();
 }
 
-function addBulkPlayers() {
-  const lines = document.getElementById('bulkPlayers').value.split('\n').map(s => s.trim()).filter(Boolean);
-  const gCount = parseInt(document.getElementById('groupCount').value) || 2;
-  lines.forEach((name, idx) => {
-    state.players.push({
-      id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-      name,
-      group: (state.players.length) % gCount
-    });
-  });
-  document.getElementById('bulkPlayers').value = '';
-  state.groupCount = gCount;
+/* ÖĞRENCİ HAVUZU */
+function addSingleStudent() {
+  const inp = document.getElementById('singleStudentInput');
+  const name = inp.value.trim();
+  if (!name) return;
+  state.roster.push({ id: 'r_' + Date.now() + '_' + Math.random().toString(36).slice(2,5), name, selected: true });
+  inp.value = '';
   save();
-  renderSetupPlayers();
+  renderRoster();
+}
+
+function addBulkStudents() {
+  const lines = document.getElementById('bulkStudentsInput').value.split('\n').map(s => s.trim()).filter(Boolean);
+  lines.forEach(name => {
+    state.roster.push({ id: 'r_' + Date.now() + '_' + Math.random().toString(36).slice(2,6), name, selected: true });
+  });
+  document.getElementById('bulkStudentsInput').value = '';
+  save();
+  renderRoster();
+}
+
+function removeRosterStudent(id) {
+  state.roster = state.roster.filter(x => x.id !== id);
+  state.players = state.players.filter(x => x.id !== id);
+  save();
+  renderRoster();
+}
+
+function toggleStudent(id, checked) {
+  const s = state.roster.find(x => x.id === id);
+  if (s) { s.selected = checked; save(); }
+}
+
+function toggleAllSelected(val) {
+  state.roster.forEach(s => s.selected = val);
+  save();
+  renderRoster();
+}
+
+function clearAllStudents() {
+  if (!confirm('Tüm kayıtlı öğrenciler silinsin mi?')) return;
+  state.roster = [];
+  state.players = [];
+  save();
+  renderRoster();
+}
+
+function renderRoster() {
+  document.getElementById('rosterCount').textContent = state.roster.length;
+  const box = document.getElementById('rosterList');
+  if (!state.roster.length) {
+    box.innerHTML = '<p style="font-size:13px; color:var(--muted);">Henüz kayıtlı öğrenci yok.</p>';
+    return;
+  }
+  box.innerHTML = state.roster.map(s => `
+    <div class="student-item">
+      <label>
+        <input type="checkbox" ${s.selected ? 'checked' : ''} onchange="toggleStudent('${s.id}', this.checked)" />
+        <span>${s.name}</span>
+      </label>
+      <button class="btn-danger btn-sm" onclick="removeRosterStudent('${s.id}')">Sil</button>
+    </div>
+  `).join('');
+}
+
+function syncPlayersFromRoster() {
+  const gCount = parseInt(document.getElementById('groupCount').value) || 2;
+  const selected = state.roster.filter(s => s.selected);
+  const existingMap = {};
+  state.players.forEach(p => { existingMap[p.id] = p.group; });
+  state.players = selected.map((s, idx) => ({
+    id: s.id,
+    name: s.name,
+    group: (existingMap[s.id] !== undefined && existingMap[s.id] < gCount) ? existingMap[s.id] : (idx % gCount)
+  }));
+  save();
+}
+
+function goToSetupWithSelected() {
+  syncPlayersFromRoster();
+  switchTab('setup', document.querySelectorAll('.tab')[1]);
+}
+
+/* KURULUM */
+function groupLetter(i) {
+  return String.fromCharCode(65 + i) + ' Grubu';
 }
 
 function distributeRandom() {
@@ -245,23 +464,14 @@ function distributeRandom() {
   renderSetupPlayers();
 }
 
-function removePlayer(id) {
-  state.players = state.players.filter(p => p.id !== id);
-  save();
-  renderSetupPlayers();
-}
-
 function changePlayerGroup(id, g) {
   const p = state.players.find(x => x.id === id);
   if (p) { p.group = parseInt(g); save(); renderManualPreview(); }
 }
 
-function groupLetter(i) {
-  return String.fromCharCode(65 + i) + ' Grubu';
-}
-
 function renderSetupPlayers() {
   const gCount = parseInt(document.getElementById('groupCount').value) || 2;
+  document.getElementById('selectedCount').textContent = state.players.length;
   const wrap = document.getElementById('playerList');
   wrap.innerHTML = state.players.map(p => {
     let opts = '';
@@ -271,7 +481,6 @@ function renderSetupPlayers() {
     return `<div class="chip">
       <span>${p.name}</span>
       <select style="width:auto; padding:2px 4px; font-size:11px;" onchange="changePlayerGroup('${p.id}', this.value)">${opts}</select>
-      <span style="color:var(--danger); cursor:pointer; font-weight:bold;" onclick="removePlayer('${p.id}')">×</span>
     </div>`;
   }).join('');
   renderManualPreview();
@@ -280,7 +489,7 @@ function renderSetupPlayers() {
 function renderManualPreview() {
   const gCount = parseInt(document.getElementById('groupCount').value) || 2;
   const box = document.getElementById('manualGroupsPreview');
-  if (!state.players.length) { box.innerHTML = 'Önce katılımcıları ekleyin.'; return; }
+  if (!state.players.length) { box.innerHTML = 'Önce Öğrenciler sekmesinden katılımcı seçin.'; return; }
   let html = '';
   for (let i = 0; i < gCount; i++) {
     const members = state.players.filter(p => p.group === i).map(p => p.name);
@@ -289,7 +498,6 @@ function renderManualPreview() {
   box.innerHTML = html;
 }
 
-// Çember (Circle) yöntemi ile Round-Robin eşleştirme
 function generateRoundRobin(playerNames) {
   const list = [...playerNames];
   if (list.length % 2 === 1) list.push('BAY');
@@ -308,14 +516,14 @@ function generateRoundRobin(playerNames) {
   return rounds;
 }
 
-function generateElimination(playerNames, gameLabel, prefix) {
+function generateElimination(playerNames, gameNo, prefix) {
   const list = [...playerNames];
   const matches = [];
   for (let i = 0; i < list.length; i += 2) {
     if (list[i + 1]) {
-      matches.push({ id: `${prefix}_e_${i}`, game: gameLabel, p1: list[i], p2: list[i + 1], s1: '', s2: '' });
+      matches.push({ id: `${prefix}_e_${i}`, game: gameNo, p1: list[i], p2: list[i + 1], winner: '' });
     } else {
-      matches.push({ id: `${prefix}_e_${i}`, game: gameLabel, p1: list[i], p2: 'BAY', s1: 1, s2: 0 });
+      matches.push({ id: `${prefix}_e_${i}`, game: gameNo, p1: list[i], p2: 'BAY', winner: 'p1' });
     }
   }
   return [{ roundNo: 1, matches }];
@@ -327,7 +535,7 @@ function generateTournament() {
   state.groupCount = parseInt(document.getElementById('groupCount').value) || 2;
   state.mode = document.getElementById('formatMode').value;
 
-  if (state.players.length < 2) { alert('En az 2 katılımcı ekleyin.'); return; }
+  if (state.players.length < 2) { alert('En az 2 öğrenci seçin.'); return; }
 
   state.groups = [];
   for (let g = 0; g < state.groupCount; g++) {
@@ -337,66 +545,80 @@ function generateTournament() {
 
     if (state.mode === 'double-league') {
       const base = generateRoundRobin(members);
-      // 1. Devre: aynı turda maçlar dönüşümlü olarak Oyun 1 ve Oyun 2 alır
       base.forEach((pairs, rIdx) => {
-        const matches = pairs.map((pr, mIdx) => ({
-          id: `g${g}_r${rIdx}_m${mIdx}_1`,
-          game: (mIdx % 2 === 0) ? 1 : 2,
-          p1: pr[0], p2: pr[1], s1: '', s2: ''
-        }));
-        rounds.push({ roundNo: rIdx + 1, matches });
+        rounds.push({
+          roundNo: rIdx + 1,
+          matches: pairs.map((pr, mIdx) => ({
+            id: `g${g}_r${rIdx}_m${mIdx}_1`,
+            game: (mIdx % 2 === 0) ? 1 : 2,
+            p1: pr[0], p2: pr[1], winner: ''
+          }))
+        });
       });
-      // 2. Devre: herkes ilk devrede oynadığı oyunun tersini oynar
       base.forEach((pairs, rIdx) => {
-        const matches = pairs.map((pr, mIdx) => ({
-          id: `g${g}_r${rIdx}_m${mIdx}_2`,
-          game: (mIdx % 2 === 0) ? 2 : 1,
-          p1: pr[0], p2: pr[1], s1: '', s2: ''
-        }));
-        rounds.push({ roundNo: base.length + rIdx + 1, matches });
+        rounds.push({
+          roundNo: base.length + rIdx + 1,
+          matches: pairs.map((pr, mIdx) => ({
+            id: `g${g}_r${rIdx}_m${mIdx}_2`,
+            game: (mIdx % 2 === 0) ? 2 : 1,
+            p1: pr[0], p2: pr[1], winner: ''
+          }))
+        });
       });
     } else if (state.mode === 'single-league') {
       const base = generateRoundRobin(members);
       base.forEach((pairs, rIdx) => {
-        const matches = pairs.map((pr, mIdx) => ({
-          id: `g${g}_r${rIdx}_m${mIdx}`,
-          game: 1, p1: pr[0], p2: pr[1], s1: '', s2: ''
-        }));
-        rounds.push({ roundNo: rIdx + 1, matches });
+        rounds.push({
+          roundNo: rIdx + 1,
+          matches: pairs.map((pr, mIdx) => ({
+            id: `g${g}_r${rIdx}_m${mIdx}`,
+            game: 1, p1: pr[0], p2: pr[1], winner: ''
+          }))
+        });
       });
     } else {
       rounds = generateElimination(members, 1, `g${g}`);
     }
-
     state.groups.push({ name: groupLetter(g), members, rounds });
   }
 
   state.finals = null;
   save();
-  switchTab('groups', document.querySelectorAll('.tab')[1]);
+  switchTab('groups', document.querySelectorAll('.tab')[2]);
 }
 
-function updateScore(scope, gIdx, rIdx, mIdx, field, val) {
+/* KUTUCUKLA KAZANAN SEÇİMİ */
+function setWinner(scope, gIdx, rIdx, mIdx, val) {
   const match = scope === 'group'
     ? state.groups[gIdx].rounds[rIdx].matches[mIdx]
     : state.finals[gIdx].rounds[rIdx].matches[mIdx];
-  match[field] = val === '' ? '' : parseInt(val);
+  match.winner = (match.winner === val) ? '' : val;
   save();
+  if (scope === 'group') renderMatches();
+  else renderFinals();
 }
 
 function renderMatchCard(m, scope, gIdx, rIdx, mIdx) {
   const gName = m.game === 1 ? state.game1 : state.game2;
   const badgeCls = m.game === 1 ? 'badge-g1' : 'badge-g2';
+  const w1 = m.winner === 'p1';
+  const w2 = m.winner === 'p2';
+  const dr = m.winner === 'draw';
   return `<div class="match">
     <div class="match-head">
       <span class="badge ${badgeCls}">${gName}</span>
+      <span style="font-size:11px; color:var(--muted);">${m.winner ? 'Kaydedildi' : 'Kazananı işaretle'}</span>
     </div>
-    <div class="match-body">
-      <div class="player">${m.p1}</div>
-      <input class="score-in" type="number" min="0" value="${m.s1}" oninput="updateScore('${scope}','${gIdx}',${rIdx},${mIdx},'s1',this.value)" />
-      <span>-</span>
-      <input class="score-in" type="number" min="0" value="${m.s2}" oninput="updateScore('${scope}','${gIdx}',${rIdx},${mIdx},'s2',this.value)" />
-      <div class="player right">${m.p2}</div>
+    <div class="win-grid">
+      <button type="button" class="win-btn ${w1 ? 'selected' : ''}" onclick="setWinner('${scope}','${gIdx}',${rIdx},${mIdx},'p1')">
+        <span class="chk-box">${w1 ? '✓' : ''}</span> ${m.p1}
+      </button>
+      <button type="button" class="draw-btn ${dr ? 'selected' : ''}" onclick="setWinner('${scope}','${gIdx}',${rIdx},${mIdx},'draw')">
+        Ber.
+      </button>
+      <button type="button" class="win-btn ${w2 ? 'selected' : ''}" onclick="setWinner('${scope}','${gIdx}',${rIdx},${mIdx},'p2')">
+        ${m.p2} <span class="chk-box">${w2 ? '✓' : ''}</span>
+      </button>
     </div>
   </div>`;
 }
@@ -416,31 +638,28 @@ function renderMatches() {
   }).join('');
 }
 
+/* PUAN DURUMU (Galibiyet=3, Beraberlik=1, Mağlubiyet=0) */
 function calcStandings(members, rounds, gameFilter) {
   const map = {};
-  members.forEach(name => {
-    map[name] = { name, o: 0, g: 0, b: 0, m: 0, p: 0, av: 0 };
-  });
+  members.forEach(name => { map[name] = { name, o: 0, g: 0, b: 0, m: 0, p: 0 }; });
   rounds.forEach(r => r.matches.forEach(m => {
-    if (m.game !== gameFilter || m.s1 === '' || m.s2 === '' || m.p2 === 'BAY') return;
+    if (m.game !== gameFilter || !m.winner || m.p2 === 'BAY') return;
     const a = map[m.p1], b = map[m.p2];
     if (!a || !b) return;
     a.o++; b.o++;
-    a.av += (m.s1 - m.s2);
-    b.av += (m.s2 - m.s1);
-    if (m.s1 > m.s2) { a.g++; a.p += 3; b.m++; }
-    else if (m.s2 > m.s1) { b.g++; b.p += 3; a.m++; }
-    else { a.b++; b.b++; a.p += 1; b.p += 1; }
+    if (m.winner === 'p1') { a.g++; a.p += 3; b.m++; }
+    else if (m.winner === 'p2') { b.g++; b.p += 3; a.m++; }
+    else if (m.winner === 'draw') { a.b++; b.b++; a.p += 1; b.p += 1; }
   }));
-  return Object.values(map).sort((x, y) => y.p - x.p || y.av - x.av || y.g - x.g);
+  return Object.values(map).sort((x, y) => y.p - x.p || y.g - x.g || x.m - y.m);
 }
 
 function tableHtml(rows) {
   return `<table>
-    <tr><th>Oyuncu</th><th>O</th><th>G</th><th>B</th><th>M</th><th>Av</th><th>P</th></tr>
+    <tr><th>Oyuncu</th><th>O</th><th>G</th><th>B</th><th>M</th><th>P</th></tr>
     ${rows.map((r, i) => `<tr>
       <td>${i === 0 ? '🥇 ' : ''}${r.name}</td>
-      <td>${r.o}</td><td>${r.g}</td><td>${r.b}</td><td>${r.m}</td><td>${r.av}</td><td><b>${r.p}</b></td>
+      <td>${r.o}</td><td>${r.g}</td><td>${r.b}</td><td>${r.m}</td><td><b>${r.p}</b></td>
     </tr>`).join('')}
   </table>`;
 }
@@ -457,13 +676,14 @@ function renderStandings() {
       <span class="badge badge-g1">${state.game1} Sıralaması</span>${tableHtml(s1)}`;
     if (state.mode === 'double-league') {
       const s2 = calcStandings(grp.members, grp.rounds, 2);
-      html += `<div style="margin-top:14px;"><span class="badge badge-g2">${state.game2} Sıralaması</span>${tableHtml(s2)}</div>`;
+      html += `<div style="margin-top:12px;"><span class="badge badge-g2">${state.game2} Sıralaması</span>${tableHtml(s2)}</div>`;
     }
     html += `</div>`;
     return html;
   }).join('');
 }
 
+/* ŞAMPİYONLAR AŞAMASI */
 function createFinals() {
   if (!state.groups.length) return;
   const format = document.getElementById('finalsFormat').value;
@@ -480,7 +700,7 @@ function createFinals() {
         rounds.push({
           roundNo: rIdx + 1,
           matches: pairs.map((pr, mIdx) => ({
-            id: `${prefix}_r${rIdx}_m${mIdx}`, game: gameNo, p1: pr[0], p2: pr[1], s1: '', s2: ''
+            id: `${prefix}_r${rIdx}_m${mIdx}`, game: gameNo, p1: pr[0], p2: pr[1], winner: ''
           }))
         });
       });
@@ -495,7 +715,7 @@ function createFinals() {
     g2: g2Winners.length ? buildStage(g2Winners, 2, 'fg2') : null
   };
   save();
-  switchTab('finals', document.querySelectorAll('.tab')[3]);
+  switchTab('finals', document.querySelectorAll('.tab')[4]);
 }
 
 function renderFinals() {
@@ -513,7 +733,7 @@ function renderFinals() {
     html += `<div class="card">
       <h2><span class="badge ${badgeCls}">${title}</span> Şampiyonlar Grubu</h2>
       ${roundsHtml}
-      <h3 style="margin-top:14px;">Canlı Sıralama</h3>
+      <h3 style="margin-top:12px;">Canlı Sıralama</h3>
       ${tableHtml(standings)}
     </div>`;
   };
@@ -522,12 +742,93 @@ function renderFinals() {
   wrap.innerHTML = html;
 }
 
+/* A4 ÖN İZLEME */
+function renderA4Preview() {
+  const sheet = document.getElementById('a4Sheet');
+  if (!state.groups.length) {
+    sheet.innerHTML = '<p style="text-align:center; padding:40px; color:#475569;">Önce bir turnuva başlatın.</p>';
+    return;
+  }
+  const today = new Date().toLocaleDateString('tr-TR');
+  const formatText = state.mode === 'double-league' ? 'Çift Oyunlu Lig Usulü'
+    : (state.mode === 'single-league' ? 'Tek Oyunlu Lig Usulü' : 'Eleme Usulü');
+
+  const groupsHtml = state.groups.map(grp => {
+    const rows = grp.rounds.map(r => r.matches.map((m, idx) => {
+      const gLabel = m.game === 1 ? state.game1 : state.game2;
+      const c1 = m.winner === 'p1' ? '✓' : '';
+      const c2 = m.winner === 'p2' ? '✓' : '';
+      return `<tr>
+        <td>${idx === 0 ? r.roundNo + '. TUR' : ''}</td>
+        <td class="left">${m.p1} - ${m.p2}</td>
+        <td>[${gLabel}]</td>
+        <td><span class="a4-chk">${c1}</span></td>
+        <td><span class="a4-chk">${c2}</span></td>
+      </tr>`;
+    }).join('')).join('');
+
+    const s1 = calcStandings(grp.members, grp.rounds, 1);
+    const s1Rows = s1.map(x => `<tr><td class="left">${x.name}</td><td>${x.o}</td><td>${x.g}</td><td>${x.b}</td><td>${x.m}</td><td><b>${x.p}</b></td></tr>`).join('');
+
+    let s2Table = '';
+    if (state.mode === 'double-league') {
+      const s2 = calcStandings(grp.members, grp.rounds, 2);
+      const s2Rows = s2.map(x => `<tr><td class="left">${x.name}</td><td>${x.o}</td><td>${x.g}</td><td>${x.b}</td><td>${x.m}</td><td><b>${x.p}</b></td></tr>`).join('');
+      s2Table = `<div style="font-size:9.5px; font-weight:700; margin:3px 0 2px;">${state.game2} Puan Durumu</div>
+      <table class="a4-table">
+        <tr><th>Oyuncu</th><th>O</th><th>G</th><th>B</th><th>M</th><th>P</th></tr>${s2Rows}
+      </table>`;
+    }
+
+    return `<div class="a4-group">
+      <div class="a4-group-title">${grp.name.toUpperCase()} MAÇLARI VE PUAN DURUMU</div>
+      <div class="a4-players"><b>Katılımcılar:</b> ${grp.members.join(', ')}</div>
+      <table class="a4-table">
+        <tr><th>Tur</th><th>Eşleşme</th><th>Oyun</th><th>1.</th><th>2.</th></tr>
+        ${rows}
+      </table>
+      <div style="font-size:9.5px; font-weight:700; margin:2px 0;">${state.game1} Puan Durumu</div>
+      <table class="a4-table">
+        <tr><th>Oyuncu</th><th>O</th><th>G</th><th>B</th><th>M</th><th>P</th></tr>${s1Rows}
+      </table>
+      ${s2Table}
+    </div>`;
+  }).join('');
+
+  const g1Winners = state.groups.map(grp => `${grp.name} 1.si: ${calcStandings(grp.members, grp.rounds, 1)[0]?.name || '-'}`).join('  |  ');
+  const g2Winners = state.mode === 'double-league'
+    ? state.groups.map(grp => `${grp.name} 1.si: ${calcStandings(grp.members, grp.rounds, 2)[0]?.name || '-'}`).join('  |  ')
+    : '-';
+
+  sheet.innerHTML = `
+    <div>
+      <div class="a4-header">
+        <h1>TURNUVA GRUPLARI VE MAÇ ÇİZELGESİ</h1>
+        <div class="sub">🏆 Oyunlar: ${state.game1.toUpperCase()} & ${state.game2.toUpperCase()} | Format: ${formatText}</div>
+        <div class="meta">Tarih: ${today} • Katılımcı Sayısı: ${state.players.length} • Grup Sayısı: ${state.groups.length}</div>
+      </div>
+      <div class="a4-grid">${groupsHtml}</div>
+      <div class="a4-finals">
+        <h3>ŞAMPİYONLAR AŞAMASI (GRUP BİRİNCİLERİ)</h3>
+        <div class="a4-finals-grid">
+          <div class="a4-final-box"><b>${state.game1} Final Grubu:</b><br/>${g1Winners}</div>
+          <div class="a4-final-box"><b>${state.game2} Final Grubu:</b><br/>${g2Winners}</div>
+        </div>
+      </div>
+    </div>
+    <div class="a4-footer">
+      <div>Hakem / Düzenleyen İmza: _____________________</div>
+      <div>Onay / Tarih: _____________________</div>
+    </div>
+  `;
+}
+
 // Başlangıç
 document.getElementById('game1Name').value = state.game1;
 document.getElementById('game2Name').value = state.game2;
 document.getElementById('groupCount').value = state.groupCount;
 document.getElementById('formatMode').value = state.mode;
-renderSetupPlayers();
+renderRoster();
 </script>
 </body>
 </html>
